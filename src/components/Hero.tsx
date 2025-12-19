@@ -48,7 +48,7 @@ const Hero: React.FC = () => {
 
   // Auto-slide (pause kalau video sedang diputar)
   useEffect(() => {
-    if (isVideoPlaying || slides[currentIndex].type === "video") return;
+    if (isVideoPlaying) return;
     const timer = setInterval(nextSlide, 5000);
     return () => clearInterval(timer);
   }, [isVideoPlaying, currentIndex]);
